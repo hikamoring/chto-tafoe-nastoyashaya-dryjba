@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Настоящая дружба | Голос поколений</title>
+    <!-- Подключаем шрифт -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome для иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecf2 100%);
+            color: #1e293b;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 1100px;
+            width: 100%;
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 40px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+            padding: 40px;
+            margin: 20px 0;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #1e2b3a, #2d3c4f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .subhead {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #475569;
+            margin-bottom: 50px;
+            border-bottom: 2px dashed #94a3b8;
+            padding-bottom: 20px;
+        }
+
+        /* Секция определения */
+        .definition {
+            background: white;
+            border-radius: 32px;
+            padding: 35px;
+            margin-bottom: 50px;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+            border: 1px solid #e2e8f0;
+        }
+
+        .definition h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #0f172a;
+        }
+
+        .definition h2 i {
+            color: #f97316;
+            font-size: 2rem;
+        }
+
+        .definition p {
+            font-size: 1.2rem;
+            color: #334155;
+            margin-bottom: 15px;
+        }
+
+        .quote-highlight {
+            background: #fef9c3;
+            padding: 20px 30px;
+            border-radius: 50px 50px 50px 0;
+            font-style: italic;
+            font-weight: 500;
+            border-left: 8px solid #f97316;
+            margin-top: 20px;
+            color: #1e293b;
+        }
+
+        /* Таблица */
+        .testimonials {
+            margin-bottom: 60px;
+        }
+
+        .testimonials h2 {
+            font-size: 2rem;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            border-radius: 24px;
+            background: white;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 1rem;
+            min-width: 500px;
+        }
+
+        th {
+            background: #1e293b;
+            color: white;
+            font-weight: 600;
+            padding: 18px 15px;
+            text-align: left;
+        }
+
+        td {
+            padding: 18px 15px;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: top;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: #f8fafc;
+        }
+
+        .age-badge {
+            background: #f1f5f9;
+            color: #334155;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 50px;
+            display: inline-block;
+            font-size: 0.9rem;
+        }
+
+        /* Новая секция: инструкция для подростков */
+        .guide-section {
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            border-radius: 48px;
+            padding: 40px;
+            margin-bottom: 50px;
+            color: white;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3);
+            border: 1px solid #f97316;
+        }
+
+        .guide-section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #f97316;
+        }
+
+        .guide-section h2 i {
+            background: #f97316;
+            color: #0f172a;
+            padding: 15px;
+            border-radius: 60%;
+            font-size: 2rem;
+        }
+
+        .guide-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .guide-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 32px;
+            padding: 25px;
+            border: 1px solid rgba(249,115,22,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .guide-card:hover {
+            transform: translateY(-5px);
+            border-color: #f97316;
+            background: rgba(255,255,255,0.15);
+        }
+
+        .guide-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #f97316;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .guide-card h3 i {
+            font-size: 1.8rem;
+        }
+
+        .guide-card p {
+            color: #e2e8f0;
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+
+        .guide-tip {
+            background: rgba(249,115,22,0.2);
+            border-left: 4px solid #f97316;
+            padding: 15px 20px;
+            border-radius: 20px;
+            margin-top: 15px;
+        }
+
+        .guide-tip i {
+            color: #f97316;
+            margin-right: 8px;
+        }
+
+        .year-badge {
+            display: inline-block;
+            background: #f97316;
+            color: #0f172a;
+            padding: 8px 20px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-top: 20px;
+        }
+
+        .year-badge i {
+            margin-right: 8px;
+        }
+
+        .apps-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .app-item {
+            background: rgba(255,255,255,0.15);
+            padding: 8px 15px;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .app-item i {
+            color: #f97316;
+        }
+
+        /* Секция поиска */
+        .finder {
+            background: linear-gradient(145deg, #ffffff, #f9fafb);
+            border-radius: 48px;
+            padding: 40px;
+            border: 1px solid #ffffff;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+            margin-bottom: 30px;
+        }
+
+        .finder h2 {
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .finder h2 i {
+            background: #f97316;
+            color: white;
+            padding: 12px;
+            border-radius: 60%;
+        }
+
+        .voice-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .action-button {
+            flex: 0 0 auto;
+        }
+
+        .search-button {
+            background: #f97316;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            padding: 18px 50px;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 10px 15px -3px rgba(249,115,22,0.3);
+            border: 2px solid transparent;
+            margin: 0 auto;
+        }
+
+        .search-button i {
+            font-size: 2rem;
+        }
+
+        .search-button:hover {
+            background: #ea580c;
+            transform: scale(1.02);
+            box-shadow: 0 20px 25px -5px rgba(249,115,22,0.4);
+        }
+
+        .search-button:active {
+            transform: scale(0.98);
+        }
+
+        .add-opinion-btn {
+            background: white;
+            border: 3px solid #f97316;
+            color: #f97316;
+            font-size: 1.3rem;
+            font-weight: 700;
+            padding: 15px 40px;
+            border-radius: 60px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin: 20px auto 0;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        .add-opinion-btn i {
+            font-size: 1.5rem;
+        }
+
+        .add-opinion-btn:hover {
+            background: #f97316;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .opinion-form {
+            background: white;
+            border-radius: 40px;
+            padding: 30px;
+            margin-top: 30px;
+            border: 2px solid #f97316;
+            display: none;
+        }
+
+        .opinion-form.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #334155;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 15px 20px;
+            border-radius: 30px;
+            border: 2px solid #e2e8f0;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: #f97316;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(249,115,22,0.2);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: #f97316;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            background: #ea580c;
+        }
+
+        .close-form {
+            float: right;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #64748b;
+        }
+
+        .close-form:hover {
+            color: #f97316;
+        }
+
+        .result-card {
+            background: white;
+            border-radius: 40px;
+            padding: 30px;
+            margin-top: 20px;
+            border: 2px solid #f97316;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            display: none;
+        }
+
+        .result-card.show {
+            display: block;
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(145deg, #f97316, #facc15);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.1);
+        }
+
+        .card-header h3 {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .card-details {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .detail-chip {
+            background: #f1f5f9;
+            padding: 8px 20px;
+            border-radius: 60px;
+            font-weight: 600;
+        }
+
+        .detail-chip i {
+            margin-right: 8px;
+            color: #f97316;
+        }
+
+        .message-bubble {
+            background: #f1f5f9;
+            padding: 25px;
+            border-radius: 30px 30px 30px 0;
+            font-size: 1.2rem;
+            line-height: 1.5;
+            border: 1px solid #e2e8f0;
+            position: relative;
+        }
+
+        .message-bubble::before {
+            content: '';
+            position: absolute;
+            left: -10px;
+            top: 20px;
+            width: 0;
+            height: 0;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            border-right: 10px solid #f1f5f9;
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        footer {
+            margin-top: 30px;
+            text-align: center;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤝 Настоящая дружба</h1>
+        <div class="subhead">Голос поколений: откровения о том, что нас связывает</div>
+
+        <!-- Определение -->
+        <section class="definition">
+            <h2><i class="fas fa-heart"></i> Что такое настоящая дружба?</h2>
+            <p>Настоящая дружба — это не просто общение или совместное времяпрепровождение. Это глубокое, добровольное взаимоотношение, основанное на искренности, доверии, взаимной симпатии и общих интересах. Это тихая гавань, где тебя принимают без масок, где успех не вызывает зависти, а беда — осуждения.</p>
+            <p>Друг — это тот, кто знает твои слабые стороны, но никогда не использует их против тебя; кто может сказать горькую правду в глаза, но за твоей спиной скажет только хорошее. В современном мире, полном цифрового шума, ценность настоящей дружбы только возрастает — как умение слышать сердце другого человека на расстоянии.</p>
+            <div class="quote-highlight">
+                <i class="fas fa-quote-left" style="color: #f97316; opacity: 0.5; margin-right: 10px;"></i> Дружба — это когда можно прийти к человеку и просто молчать с ним полчаса, а потом уйти, и это будет лучший вечер за неделю.
+            </div>
+        </section>
+
+        <!-- Таблица показаний -->
+        <section class="testimonials">
+            <h2><i class="fas fa-table"></i> Что говорят люди?</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Имя</th>
+                            <th>Возраст</th>
+                            <th>Что такое дружба?</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Алиса</strong></td>
+                            <td><span class="age-badge">8 лет</span></td>
+                            <td>«Это с кем можно делиться игрушками и не ссориться на переменке. И кто защитит, если обижают».</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Максим</strong></td>
+                            <td><span class="age-badge">17 лет</span></td>
+                            <td>«Дружба — это когда тебя не бесят, даже если ты пишешь сто сообщений подряд, и когда вместе молчать в наушниках — тоже кайф».</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Елена</strong></td>
+                            <td><span class="age-badge">29 лет</span></td>
+                            <td>«Это про "свой человек". Тот, кому можно позвонить в 3 часа ночи со словами "мне плохо", и он спросит только адрес».</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Игорь</strong></td>
+                            <td><span class="age-badge">45 лет</span></td>
+                            <td>«Настоящий друг — это тот, кто останется рядом даже тогда, когда от тебя отвернутся другие. С кем можно поделиться самым сокровенным и быть уверенным, что это останется между вами».</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Надежда Петровна</strong></td>
+                            <td><span class="age-badge">72 года</span></td>
+                            <td>«Это те, кто стал родней родственников. С кем делили последний кусок хлеба в студенчестве и с кем сейчас ходим в поликлинику компанией».</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Новая секция: инструкция для подростков 2026 -->
+        <section class="guide-section">
+            <h2><i class="fas fa-rocket"></i> Как найти друзей в 2026 году</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 30px;">Инструкция для подростков, которая реально работает в эпоху нейросетей, метавселенных и нового офлайна ✨</p>
+            
+            <div class="guide-grid">
+                <div class="guide-card">
+                    <h3><i class="fas fa-hashtag"></i> 1. Забудь про "лайк — значит друг"</h3>
+                    <p>В 2026 году алгоритмы научились идеально подбирать контент, но не друзей. Подписчики — это не близкие люди. Начни с малого: напиши одному человеку, с кем давно не общался, или оставь развернутый комментарий под постом, который тебя зацепил.</p>
+                    <div class="guide-tip">
+                        <i class="fas fa-lightbulb"></i> Качество важнее количества. Один настоящий друг лучше 100 виртуальных "подписчиков".
+                    </div>
+                </div>
+
+                <div class="guide-card">
+                    <h3><i class="fas fa-robot"></i> 2. Используй AI как мост, а не замену</h3>
+                    <p>Нейросети (ChatGPT, Midjourney) — отличный способ найти единомышленников. Делись результатами в тематических чатах. Создай мем с помощью AI и выложи в историю — обязательно найдутся те, кто оценит твой юмор.</p>
+                    <div class="apps-list">
+                        <span class="app-item"><i class="fab fa-discord"></i> Discord-серверы</span>
+                        <span class="app-item"><i class="fas fa-brain"></i> AI-комьюнити</span>
+                        <span class="app-item"><i class="fab fa-telegram"></i> Telegram-каналы</span>
+                    </div>
+                </div>
+
+                <div class="guide-card">
+                    <h3><i class="fas fa-vr-cardboard"></i> 3. Метавселенные и VR-клубы</h3>
+                    <p>В 2026 году VRChat, Horizon Worlds и российские аналоги — не просто игры, а места для живого общения. Надень шлем или даже просто зайди с компьютера — там проходят концерты, лекции и просто тусовки. Ты можешь быть собой, даже если в реальности стесняешься.</p>
+                    <div class="guide-tip">
+                        <i class="fas fa-globe"></i> Популярные миры: виртуальные кафе, арт-галереи, комнаты для просмотра кино.
+                    </div>
+                </div>
+
+                <div class="guide-card">
+                    <h3><i class="fas fa-map-pin"></i> 4. Офлайн жив, просто стал умнее</h3>
+                    <p>Ищи "медленные" встречи: книжные клубы, настолки в антикафе, турклубы, мастер-классы по рисованию или робототехнике. Приложения вроде «Где друзья?» и Timepad помогут найти события по интересам в твоём городе.</p>
+                    <div class="apps-list">
+                        <span class="app-item"><i class="fas fa-dice"></i> Настолки</span>
+                        <span class="app-item"><i class="fas fa-hiking"></i> Походы</span>
+                        <span class="app-item"><i class="fas fa-paint-brush"></i> Арт-вечеринки</span>
+                    </div>
+                </div>
+
+                <div class="guide-card">
+                    <h3><i class="fas fa-microphone"></i> 5. Подкасты и голосовые комнаты</h3>
+                    <p>В 2026 году люди устали от переписки. Голосовые комнаты (Twitter Spaces, Telegram Voice, Yappy) — новый офлайн. Зайди в комнату по интересам, просто послушай, а потом скажи пару слов. Твой голос сразу покажет, какой ты настоящий.</p>
+                </div>
+
+                <div class="guide-card">
+                    <h3><i class="fas fa-heart"></i> 6. Будь уязвимым (но осторожно)</h3>
+                    <p>Самая сильная связь возникает, когда мы делимся не только успехами, но и страхами. Расскажи о том, что тебя волнует, в безопасном пространстве (например, в анонимном чате поддержки или близкому человеку). Искренность притягивает искренних.</p>
+                    <div class="guide-tip">
+                        <i class="fas fa-shield-alt"></i> Помни о безопасности: не выкладывай личные данные, адрес, пароли.
+                    </div>
+                </div>
+            </div>
+
+            <div class="year-badge">
+                <i class="fas fa-calendar-check"></i> 2026: Дружба — это новый luxury
+            </div>
+            <p style="margin-top: 20px; font-style: italic; color: #f97316;">⭐ Главный секрет: друг не найдёт тебя сам, если ты сидишь в закрытой комнате. Сделай шаг — даже маленький.</p>
+        </section>
+
+        <!-- Секция поиска -->
+        <section class="finder">
+            <h2><i class="fas fa-search"></i> Узнай, что думают другие</h2>
+            
+            <div class="voice-controls">
+                <div class="action-button">
+                    <button class="search-button" id="find-friend-btn">
+                        <i class="fas fa-hand-pointer"></i> Найти кто что думает
+                    </button>
+                </div>
+            </div>
+
+            <!-- Карточка результата (без города) -->
+            <div class="result-card" id="result-card">
+                <div class="card-header">
+                    <div class="avatar" id="result-avatar">👤</div>
+                    <h3 id="result-name">Имя</h3>
+                </div>
+                <div class="card-details">
+                    <span class="detail-chip" id="result-age"><i class="fas fa-birthday-cake"></i> 25 лет</span>
+                </div>
+                <div class="message-bubble" id="result-message">
+                    Тут будет цитата о дружбе.
+                </div>
+            </div>
+
+            <!-- Кнопка для открытия формы добавления мнения -->
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="add-opinion-btn" id="show-form-btn">
+                    <i class="fas fa-plus-circle"></i> Добавить своё мнение
+                </button>
+            </div>
+
+            <!-- Форма добавления нового мнения (без поля "Город") -->
+            <div class="opinion-form" id="opinion-form">
+                <button class="close-form" id="close-form-btn"><i class="fas fa-times"></i></button>
+                <h3 style="margin-bottom: 20px; color: #f97316;">Расскажи о своём понимании дружбы</h3>
+                
+                <div class="form-group">
+                    <label for="new-name">Имя</label>
+                    <input type="text" id="new-name" placeholder="Например: Анна" maxlength="30">
+                </div>
+                
+                <div class="form-group">
+                    <label for="new-age">Возраст</label>
+                    <input type="number" id="new-age" placeholder="Сколько лет?" min="1" max="120">
+                </div>
+                
+                <div class="form-group">
+                    <label for="new-message">Что для тебя настоящая дружба?</label>
+                    <textarea id="new-message" placeholder="Напиши пару предложений..."></textarea>
+                </div>
+                
+                <button class="submit-btn" id="submit-opinion-btn">
+                    <i class="fas fa-paper-plane"></i> Поделиться мнением
+                </button>
+                <p style="font-size: 0.9rem; color: #64748b; margin-top: 15px; text-align: center;">
+                    Твоё мнение сразу появится в поиске!
+                </p>
+            </div>
+        </section>
+        
+        <footer>
+            Ⓒ Голос поколений | Проект о ценностях
+        </footer>
+    </div>
+
+    <script>
+        (function() {
+            // База данных людей (города удалены из всех записей)
+            let peopleDB = [
+                // Оригинальные 5 (из таблицы)
+                { name: "Алиса", age: 8, message: "Это с кем можно делиться игрушками и не ссориться на переменке. И кто защитит, если обижают." },
+                { name: "Максим", age: 17, message: "Дружба — это когда тебя не бесят, даже если ты пишешь сто сообщений подряд, и когда вместе молчать в наушниках — тоже кайф." },
+                { name: "Елена", age: 29, message: "Это про 'свой человек'. Тот, кому можно позвонить в 3 часа ночи со словами 'мне плохо', и он спросит только адрес." },
+                { name: "Игорь", age: 45, message: "Настоящий друг — это тот, кто останется рядом даже тогда, когда от тебя отвернутся другие. С кем можно поделиться самым сокровенным и быть уверенным, что это останется между вами." },
+                { name: "Надежда Петровна", age: 72, message: "Это те, кто стал родней родственников. С кем делили последний кусок хлеба в студенчестве и с кем сейчас ходим в поликлинику компанией." },
+                
+                // Новые персонажи (без городов)
+                { name: "Дамир", age: 14, message: "Друг — это тот, с кем можно в видеоигры рубиться до утра и не париться, что ты странный." },
+                { name: "Ксения", age: 23, message: "Это поддержка без осуждения. Когда ты можешь рассказать о своих провалах и услышать 'ничего страшного, давай дальше'." },
+                { name: "Андрей", age: 52, message: "Настоящий друг — это тот, кому ты нужен не ради выгоды. С годами это понимаешь особенно остро." },
+                { name: "Светлана", age: 35, message: "Дружба — это когда забываешь обиды первым. И помнишь, что важнее быть счастливым, чем правым." },
+                { name: "Михаил", age: 68, message: "Это когда за товарища в огонь и в воду. Мы так жили, и это правда." },
+                { name: "Полина", age: 9, message: "С подругой мы вместе делаем уроки и кормим бездомных кошек. Она никогда не ябедничает." },
+                { name: "Артём", age: 16, message: "Дружба — это когда ты можешь показать свои странные рисунки, а тебе скажут 'круто, рисуй дальше'." },
+                { name: "Ольга", age: 41, message: "Это когда ты знаешь, что в любом часовом поясе есть человек, который за тебя переживает." },
+                { name: "Виктор", age: 63, message: "Друг познаётся в беде. И в радости тоже — если друг искренне рад за тебя без зависти, это золото." },
+                { name: "Алина", age: 19, message: "Это когда вы можете не общаться полгода, а встретиться — и будто расстались вчера." },
+                { name: "Григорий", age: 33, message: "Друг — это тот, кому не надо объяснять, почему тебе грустно. Он просто молча привозит кофе." },
+                { name: "Марина", age: 27, message: "Настоящая дружба — это когда ты можешь быть уязвимой и не бояться, что это используют против тебя." },
+                { name: "Сергей", age: 48, message: "Это взаимовыручка на уровне инстинктов. Если друг позвонил — значит, надо ехать." },
+                { name: "Эльмира", age: 22, message: "Дружба — это вместе бояться, вместе ошибаться и вместе смеяться над этим." },
+                { name: "Никита", age: 13, message: "Это когда тебя не кидают в беде. И в онлайн-игре, и в жизни." },
+                { name: "Татьяна", age: 58, message: "Мои подруги — это моя опора. Мы прошли и разводы, и болезни, и внуков вместе." },
+                { name: "Руслан", age: 31, message: "Друг — это зеркало, которое скажет правду, но не разобьёт тебя." },
+                { name: "Дарья", age: 12, message: "Это с кем можно посекретничать и не бояться, что расскажут всему классу." },
+                { name: "Семён", age: 25, message: "Дружба — это когда вы можете спорить до хрипоты и через пять минут уже смеяться вместе." },
+                { name: "Зоя", age: 81, message: "Это когда за внуков радуешься вместе. Чужих внуков не бывает, если это друг." }
+            ];
+
+            // Функция для получения случайного друга
+            function getRandomFriend() {
+                const randomIndex = Math.floor(Math.random() * peopleDB.length);
+                return peopleDB[randomIndex];
+            }
+
+            // Обновление карточки (без города)
+            function updateCard(person) {
+                const card = document.getElementById('result-card');
+                const avatar = document.getElementById('result-avatar');
+                const nameSpan = document.getElementById('result-name');
+                const ageSpan = document.getElementById('result-age');
+                const messageSpan = document.getElementById('result-message');
+
+                if (person) {
+                    avatar.textContent = person.name.charAt(0).toUpperCase();
+                    nameSpan.textContent = person.name;
+                    ageSpan.innerHTML = `<i class="fas fa-birthday-cake"></i> ${person.age} лет`;
+                    messageSpan.textContent = `«${person.message}»`;
+                    card.classList.add('show');
+                }
+            }
+
+            // Обработчик клика на кнопку поиска
+            document.getElementById('find-friend-btn').addEventListener('click', function() {
+                const friend = getRandomFriend();
+                updateCard(friend);
+            });
+
+            // Показ формы добавления мнения
+            document.getElementById('show-form-btn').addEventListener('click', function() {
+                document.getElementById('opinion-form').classList.add('show');
+            });
+
+            // Закрытие формы
+            document.getElementById('close-form-btn').addEventListener('click', function() {
+                document.getElementById('opinion-form').classList.remove('show');
+            });
+
+            // Отправка нового мнения (без города)
+            document.getElementById('submit-opinion-btn').addEventListener('click', function() {
+                const name = document.getElementById('new-name').value.trim();
+                const age = document.getElementById('new-age').value;
+                const message = document.getElementById('new-message').value.trim();
+
+                // Простая валидация
+                if (!name || !age || !message) {
+                    alert('Пожалуйста, заполни все поля!');
+                    return;
+                }
+
+                if (isNaN(age) || age < 1 || age > 120) {
+                    alert('Пожалуйста, введите корректный возраст (от 1 до 120)');
+                    return;
+                }
+
+                // Создаём новый объект с мнением (без города)
+                const newPerson = {
+                    name: name,
+                    age: parseInt(age),
+                    message: message
+                };
+
+                // Добавляем в базу данных
+                peopleDB.push(newPerson);
+
+                // Очищаем форму
+                document.getElementById('new-name').value = '';
+                document.getElementById('new-age').value = '';
+                document.getElementById('new-message').value = '';
+
+                // Закрываем форму
+                document.getElementById('opinion-form').classList.remove('show');
+
+                // Показываем только что добавленное мнение
+                updateCard(newPerson);
+
+                // Сообщение об успехе
+                alert('Спасибо! Твоё мнение добавлено и теперь участвует в поиске!');
+            });
+
+            // Показываем случайную карточку при загрузке
+            window.addEventListener('load', function() {
+                const initialFriend = getRandomFriend();
+                updateCard(initialFriend);
+            });
+        })();
+    </script>
+</body>
+</html>
